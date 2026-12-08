@@ -16,7 +16,7 @@ As such, I chose the weather app. Mainly because it provided an opportunity to n
 
 2. The language:
 
-Because I'm currently working on a separate app using SwiftUI, ideally I wanted to use Swift in some capacity, mainly because I'm the most comfortable with it. However, I also know Kotlin as well as a little of Python. However, I quickly realised that in order to use Swift with a UI, I would find it quite a challenge to find an API that was entirely OS agnostic. At present, the only real "agnostic" interface is [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI), however, it does not yet support Windows. Apple products, Android and WASI are supported however.
+Because I'm currently working on a separate app using SwiftUI, ideally I wanted to use Swift in some capacity, mainly because I'm the most comfortable with it. However, I also know Kotlin as well as a little of Python. I quickly realised that in order to use Swift with a UI, I would find it quite a challenge to find an API that was entirely OS agnostic. At present, the only real "agnostic" interface is [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI), although, the project is in very early development and does not yet support Windows. Apple products, Android and WASI are supported currently.
 
 Kotlin has [KMP (Kotlin Multi-Platform)](https://kotlinlang.org/multiplatform/) which supports Apple, Windows, Android and WASI. Although this is a big player for me, I'm a little more rusty with Kotlin as I've not used it for a little while.
 
