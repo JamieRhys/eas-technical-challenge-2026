@@ -28,4 +28,10 @@ Given the above, I will be using Swift and SCUI.
 
 ### Setting up SCUI 
 
-In order to set up SCUI, I've referred to the official [documentation](https://docs.swiftcrossui.dev/tutorials/swiftcrossui/quick-start/). It states that I should download and install SwiftBundler and use that for the simplest install of SCUI.
+In order to set up SCUI, I've referred to the official [documentation](https://docs.swiftcrossui.dev/tutorials/swiftcrossui/quick-start/). It states that I should download and install SwiftBundler and use that for the simplest install of SCUI. Instructions also provided in the README on how to also do this.
+
+### Using Open-Meteo
+
+When referring to the Open-Meteo [documentation](https://open-meteo.com/en/docs) I found that they actually have an SDK for Swift. They state that I just need to add `OpenMeteoSdk` as a dependnecy in `Package.swift.`
+
+

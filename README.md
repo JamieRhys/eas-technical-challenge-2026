@@ -42,6 +42,8 @@ That will install the backend packages needed to run the project.
 Once the repo has been downloaded, cd into the `WeatherAppDemo` directory and run the following command:
 `swift-bundler run`
 
+The app window should then open once all dependencies and packages have been downloaded and compiled.open 
+
 ### What I would improve with more time
 
 

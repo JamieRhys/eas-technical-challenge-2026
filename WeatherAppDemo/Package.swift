@@ -10,6 +10,7 @@ let package = Package(
             url: "https://github.com/moreSwift/swift-cross-ui",
             .upToNextMinor(from: "0.11.0")
         ),
+        .package(url: "https://github.com/open-meteo/sdk.git", from: "1.5.0")
     ],
     targets: [
         .executableTarget(
@@ -17,6 +18,7 @@ let package = Package(
             dependencies: [
                 .product(name: "SwiftCrossUI", package: "swift-cross-ui"),
                 .product(name: "DefaultBackend", package: "swift-cross-ui"),
+                .product(name: "OpenMeteoSdk", package: "sdk"),
             ]
         ),
     ]
