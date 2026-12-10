@@ -5,8 +5,10 @@ import DefaultBackend
 struct WeatherAppDemoApp: App {
     var body: some Scene {
         WindowGroup("WeatherAppDemo") {
-            Text("Hello, World!")
+            Text("Test App!")
                 .padding()
         }
     }
 }
+
+
