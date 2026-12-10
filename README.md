@@ -16,13 +16,7 @@ As such, I chose the weather app. Mainly because it provided an opportunity to n
 
 2. The language:
 
-Because I'm currently working on a separate app using SwiftUI, ideally I wanted to use Swift in some capacity, mainly because I'm the most comfortable with it. However, I also know Kotlin as well as a little of Python. I quickly realised that in order to use Swift with a UI, I would find it quite a challenge to find an API that was entirely OS agnostic. At present, the only real "agnostic" interface is [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI), although, the project is in very early development and does not yet support Windows. Apple products, Android and WASI are supported currently.
-
-Kotlin has [KMP (Kotlin Multi-Platform)](https://kotlinlang.org/multiplatform/) which supports Apple, Windows, Android and WASI. Although this is a big player for me, I'm a little more rusty with Kotlin as I've not used it for a little while.
-
-Finally, there's Python - this has quite a few UI API's that can be used such as [PyQt](https://wiki.python.org/python/gui/PyQt.html), [sofi](https://pypi.org/project/sofi/) and [PySide](https://www.pythonguis.com/topics/pyside/). 
-
-However, as I'm most comfortable with the language at present, I settled on Swift for the language and using OpenSwiftUI for the UI. 
+Because I'm trying to create a cross-plaform desktop based application, I need a language (and GUI stack) that's easy and quick to prototype, but powerful enough to do what I need quickly. I've chosen Swift and [SwiftCrossUI](https://swiftcrossui.dev/) (SCUI) as the GUI.
 
 3. The Weather API:
 
@@ -33,8 +27,20 @@ With the weather API, I had quite a bit of choice. I could either go for somethi
 
 ### How to run the project
 
+In order to build the project, you need to have [Swift Bundler](https://github.com/moreSwift/swift-bundler?tab=readme-ov-file#installation-) installed. In order to do this, please run the following:
 
+* macOS/Linux:
+`curl -fsSL https://sbun.dev/install.sh | sh`
+* Windows:
+`powershell -c "irm sbun.dev/install.ps1|iex"`
 
+Once installed, please run the following:
+`mint install moreSwift/swift-bundler@main
+
+That will install the backend packages needed to run the project.
+
+Once the repo has been downloaded, cd into the `WeatherAppDemo` directory and run the following command:
+`swift-bundler run`
 
 ### What I would improve with more time
 
