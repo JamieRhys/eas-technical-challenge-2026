@@ -103,7 +103,6 @@ struct OpenMeteo {
         do {
             // The following is from the OpenMeteoSdk and as such is handled slightly differently
             let weatherURL = EndPoint.weather(lat: lat, long: long).url
-            print(weatherURL.url!)
             let weatherResponses = try await WeatherApiResponse.fetch(url: weatherURL.url!)
             
             let response = weatherResponses[0]
