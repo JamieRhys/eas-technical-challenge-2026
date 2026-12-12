@@ -10,15 +10,22 @@ struct URLStrings {
     static let urlScheme = "https"
     static let urlDomain = "api.open-meteo.com"
     static let versionPath = "/v1/"
+    static let formatRequest = "format" // This is required to be postfixed to the URL.
     static let urlPostfix = "flatbuffers" // This is required to be postfixed to the URL.
     
     // Geo-Coding
     static let geoCodingPrefix = "geocoding-"
     static let geoCodingPath = "/search"
+    static let nameRequest = "name"
+    static let countRequest = "count"
+    static let languageRequest = "language"
+    static let timeFormatRequest = "timeformat"
     
     // Weather
-    static let latRequest = "latitude="
-    static let longRequest = "longitude="
-    static let hourly = "hourly="
     static let weatherPath = "forecast"
+    static let latRequest = "latitude"
+    static let longRequest = "longitude"
+    static let hourlyRequest = "hourly"
+    static let currentRequest = "current"
+    
 }
