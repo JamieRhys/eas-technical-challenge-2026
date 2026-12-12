@@ -55,8 +55,9 @@ struct OpenMeteo {
                     let queries: [URLQueryItem] = [
                         URLQueryItem(name: URLStrings.latRequest, value: lat.formatted()),
                         URLQueryItem(name: URLStrings.longRequest, value: long.formatted()),
+                        URLQueryItem(name: URLStrings.dailyRequest, value: "weather_code"),
                         URLQueryItem(name: URLStrings.hourlyRequest, value: "temperature_2m"),
-                        URLQueryItem(name: URLStrings.currentRequest, value: "weather_code")
+                        URLQueryItem(name: URLStrings.currentRequest, value: "temperature_2m,weather_code,wind_speed_10m,precipitation,wind_direction_10m")
                     ]
                     
                     var urlComponents = URLComponents()
@@ -102,6 +103,7 @@ struct OpenMeteo {
         do {
             // The following is from the OpenMeteoSdk and as such is handled slightly differently
             let weatherURL = EndPoint.weather(lat: lat, long: long).url
+            print(weatherURL.url!)
             let weatherResponses = try await WeatherApiResponse.fetch(url: weatherURL.url!)
             
             let response = weatherResponses[0]
@@ -119,10 +121,15 @@ struct OpenMeteo {
             let utcOffsetSeconds = response.utcOffsetSeconds
             
             return (
+                // Anything initialised below *MUST* match the URL queries mentioned in `EndPoint`... Otherwise, we get exceptions
                 Weather(
                     current: .init(
                         time: Date(timeIntervalSince1970: TimeInterval(current.time + Int64(utcOffsetSeconds))),
-                        weatherCode: current.variables(at: 0)!.value,
+                        temperature2m: current.variables(at: 0)!.value,
+                        weatherCode: current.variables(at: 1)!.value,
+                        windSpeed10m: current.variables(at: 2)!.value,
+                        precipitation: current.variables(at: 3)!.value,
+                        windDirection10m: current.variables(at: 4)!.value,
                     ),
                     hourly: .init(
                         time: hourly.getDateTime(offset: utcOffsetSeconds),
@@ -134,76 +141,6 @@ struct OpenMeteo {
         } catch {
             Logger.statistics.error("Open-Mateo Request Error: \(error)")
             return(nil, ErrorResponse(error: true, reason: error.localizedDescription))
-        }
-    }
-}
-
-struct TestOpenMeteo {
-    init() async {
-        do {
-            guard let coords = try await getGeoCoords(name: "Cardiff") else {
-                throw NSError(domain: "Open-Mateo", code: 999)
-            }
-            
-            try await getWeatherInfo(coords: coords)
-        } catch {
-            Logger.statistics.error(error.localizedDescription)
-        }
-    }
-    
-    private func getGeoCoords(name: String) async throws -> (latitude: Float, longitude: Float)? {
-        let responses = await OpenMeteo().fetchGeocodeData(name: "Cardiff")
-        
-        if let error = responses.error {
-            Logger.statistics.error("Error found: \(error.reason)")
-            return nil
-        } else if let data = responses.data {
-            let result = data[0]
-            return (latitude: abs(result.latitude), longitude: abs(result.longitude))
-        }
-        
-        return nil
-    }
-    
-    private func getWeatherInfo(coords: (latitude: Float, longitude: Float)) async throws {
-        let weatherUrl = OpenMeteo.EndPoint.weather(lat: coords.latitude, long: coords.longitude).url
-        
-        let weatherResponses = try await WeatherApiResponse.fetch(url: weatherUrl.url!)
-        
-        let response = weatherResponses[0]
-        
-        let latitude = response.latitude
-        let longitude = response.longitude
-        let elevation = response.elevation
-        let utcOffsetSeconds = response.utcOffsetSeconds
-        
-        Logger.statistics.info("Coordinates: \(abs(latitude))°\(latitude < 0 ? "S" : "N") \(abs(longitude))°\(longitude < 0 ? "W" : "E")")
-        Logger.statistics.info("Elevation: \(elevation)m asl")
-        Logger.statistics.info("Timezone difference to GMT+0: \(utcOffsetSeconds)s")
-        
-        let current = response.current!
-        let hourly = response.hourly!
-        
-        let data = Weather(
-            current: .init(
-                time: Date(timeIntervalSince1970: TimeInterval(current.time + Int64(utcOffsetSeconds))),
-                weatherCode: current.variables(at: 0)!.value
-            ),
-            hourly: .init(
-                time: hourly.getDateTime(offset: utcOffsetSeconds),
-                temperature2m: hourly.variables(at: 0)!.values
-            )
-        )
-        
-        let dateFormatter = DateFormatter()
-        dateFormatter.timeZone = .gmt
-        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm"
-        
-        Logger.statistics.info("Current weather code: \(data.current.weatherString), at \(data.current.time)")
-        
-        for (i, date) in data.hourly.time.enumerated() {
-            Logger.statistics.info(dateFormatter.string(from: date))
-            Logger.statistics.info(data.hourly.temperature2m[i].formatted())
         }
     }
 }
