@@ -9,6 +9,7 @@ struct WeatherAppDemoApp: App {
     
     private let getLocationsUseCase: GetLocationsUseCaseProtocol
     private let getLocationCoordsUseCase: GetLocationCoordsUseCaseProtocol
+    private let getWeatherUseCase: GetWeatherUseCaseProtocol
     
 // MARK: - Initialisation
     
@@ -16,10 +17,7 @@ struct WeatherAppDemoApp: App {
         openMeteo = OpenMeteo()
         getLocationsUseCase = GetLocationsUseCase(openMeteo: openMeteo)
         getLocationCoordsUseCase = GetLocationCoordsUseCase()
-        
-        _ = Task {
-            await TestOpenMeteo()
-        }
+        getWeatherUseCase = GetWeatherUseCase(openMeteo: openMeteo)
     }
     
 // MARK: - Body
@@ -29,6 +27,7 @@ struct WeatherAppDemoApp: App {
             MainScreen(
                 getLocationsUseCase: getLocationsUseCase,
                 getLocationCoordsUseCase: getLocationCoordsUseCase,
+                getWeatherUseCase: getWeatherUseCase,
             )
         }
     }
