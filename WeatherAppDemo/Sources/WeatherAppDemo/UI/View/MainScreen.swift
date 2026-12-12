@@ -11,17 +11,21 @@ import SwiftCrossUI
 struct MainScreen: View {
 // MARK: - Properties
     
-    @State var viewModel: MainView.ViewModel
+    @State private var viewModel: MainView.ViewModel
+    @Published private var navigationPath: NavigationPath
     
 // MARK: - Initialisation
     
     init(
         getLocationsUseCase: GetLocationsUseCaseProtocol,
         getLocationCoordsUseCase: GetLocationCoordsUseCaseProtocol,
+        getWeatherUseCase: GetWeatherUseCaseProtocol,
     ) {
+        self.navigationPath = NavigationPath()
         self.viewModel = MainView.ViewModel(
             getLocationsUseCase: getLocationsUseCase,
             getLocationCoordsUseCase: getLocationCoordsUseCase,
+            getWeatherUseCase: getWeatherUseCase,
         )
     }
     
@@ -30,6 +34,8 @@ struct MainScreen: View {
     var body: some View {
         MainView(
             state: $viewModel.state,
+            navigationPath: $navigationPath,
+            onAction: { viewModel.handle($0) },
         )
     }
 }
