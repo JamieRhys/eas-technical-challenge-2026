@@ -23,7 +23,11 @@ struct Weather {
     /// A list of weather variables 
     struct Current {
         let time: Date
+        let temperature2m: Float
         let weatherCode: Float
+        let windSpeed10m: Float
+        let precipitation: Float
+        let windDirection10m: Float
     }
     
     struct Hourly {

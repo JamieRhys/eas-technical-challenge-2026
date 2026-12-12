@@ -25,6 +25,7 @@ struct URLStrings {
     static let weatherPath = "forecast"
     static let latRequest = "latitude"
     static let longRequest = "longitude"
+    static let dailyRequest = "daily"
     static let hourlyRequest = "hourly"
     static let currentRequest = "current"
     
