@@ -15,8 +15,14 @@ struct MainScreen: View {
     
 // MARK: - Initialisation
     
-    init() {
-        self.viewModel = MainView.ViewModel()
+    init(
+        getLocationsUseCase: GetLocationsUseCaseProtocol,
+        getLocationCoordsUseCase: GetLocationCoordsUseCaseProtocol,
+    ) {
+        self.viewModel = MainView.ViewModel(
+            getLocationsUseCase: getLocationsUseCase,
+            getLocationCoordsUseCase: getLocationCoordsUseCase,
+        )
     }
     
 // MARK: - Body

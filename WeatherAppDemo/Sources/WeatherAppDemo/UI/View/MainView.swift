@@ -22,8 +22,11 @@ struct MainView: View {
 // MARK: - Body
     
     var body: some View {
-        Text(state.searchText)
-            .padding()
+        HStack {
+            VStack {
+                Text(state.locationName)
+            }
+        }
     }
     
 }
