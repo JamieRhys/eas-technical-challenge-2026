@@ -10,7 +10,7 @@ After quite a bit of deliberation, I shortlisted the following ideas:
 - A simple YouTube to MP3 downloader
 - A simple To Do type app
 
-I figured that the To Do app was something that most people have done in the past and was a little too simple and easy to create. I wanted a little more of a challenge as the assignments title shows. This left either the weather app or the YouTube to MP3 downloader. Although I'm very interested in creating the latter, I realised that in order to get it to work, the end user would have to not only build and run the project, but also download my intended Third-Party command-line application such as `yt-dlp`which, not everyone is happy to do. Because of that point alone, it ruled out the downloader as the chosen project.
+I figured that the To Do app was something that most people have done in the past and was a little too simple and easy to create. I wanted a little more of a challenge as the assignments title shows. This left either the weather app or the YouTube to MP3 downloader. Although I'm very interested in creating the latter, I realised that in order to get it to work, the end user would have to not only build and run the project, but also download my intended Third-Party command-line application such as `yt-dlp` which, not everyone is happy to do. Because of that point alone, it ruled out the downloader as the chosen project.
 
 As such, I chose the weather app. Mainly because it provided an opportunity to not only create a UI providing a way for the user to input a city, but also work with API's to gather the data and manipulate it into something clear and concise for said user. 
 
@@ -50,7 +50,7 @@ The app works by requesting location data for an initial city (in this case "Car
 
 Once it has all of the information it needs, it then maps that information into data appropriate for the UI to display. The user is then presented with the option (through a search box) to look at a different city within the world. See below for a recording of this happening:
 
-
+https://github.com/user-attachments/assets/a7d164e1-0613-42e9-8356-35f890191b07
 
 ### What I would improve with more time
 
