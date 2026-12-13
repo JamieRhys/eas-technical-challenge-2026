@@ -42,13 +42,27 @@ That will install the backend packages needed to run the project.
 Once the repo has been downloaded, cd into the `WeatherAppDemo` directory and run the following command:
 `swift-bundler run`
 
-The app window should then open once all dependencies and packages have been downloaded and compiled.open 
+The app window should then open once all dependencies and packages have been downloaded and compiled.
+
+### How the app works
+
+The app works by requesting location data for an initial city (in this case "Cardiff"). It then generates the URL containing the request and sends it. It then waits for a response from the `Open-Meteo` API, either through the `OpenMeteoSdk` or my own built `URLSession` network stack (though this is very primitive). Once it receives the data - good or bad - it then passes it back to the caller through a use case. If good, it extracts the coordinates for the location and makes another request for the weather data, going through the same process again. 
+
+Once it has all of the information it needs, it then maps that information into data appropriate for the UI to display. The user is then presented with the option (through a search box) to look at a different city within the world. See below for a recording of this happening:
+
+
 
 ### What I would improve with more time
 
+There is a lot I would improve if I had more time. Here's a list of those things:
 
-
-
+* Implement a design system to improve the look and feel of the app
+- Build a more robust error handling system that's easier to use.
+- Make the project modular which would improve separation of concerns as I can then add module specific code that's hidden from other modules.
+- Testing! I would add a full testing suite to ensure the code worked prior to release and prevent feature regression.
+- Implement String catalogues to allow for localisation. This also includes providing an option to change how the data is presented. (e.g. mph instead of km/h, or Fahrenheit instead of Celcius). 
+- A little more specific, I would implement an overlay for the search bar to show potential location suggestions which can be clicked and populate the data.
+- I would also implement Text that can be dynamic to either "static" text (where the data is already there to be displayed) or show a "loading bar" when it's being retrieved to show the user something is happening.
 ### Anything else
 
-
+Nothing further.
