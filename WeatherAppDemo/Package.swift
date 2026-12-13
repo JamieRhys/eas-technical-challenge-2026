@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "WeatherAppDemo",
-    platforms: [.macOS(.v12), .iOS(.v15), .tvOS(.v15), .visionOS(.v1)],
+    platforms: [.macOS(.v14), .iOS(.v15), .tvOS(.v15), .visionOS(.v1)],
     dependencies: [
         .package(
             url: "https://github.com/moreSwift/swift-cross-ui",
